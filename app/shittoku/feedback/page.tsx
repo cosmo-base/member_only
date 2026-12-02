@@ -12,9 +12,14 @@ export const metadata: Metadata = {
 export default async function ShittokuFeedbackPage() {
   const allEvents = await fetchShittokuData();
 
+  const today = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Tokyo" }));
+  today.setHours(0, 0, 0, 0);
+  const oneMonthAgo = new Date(today);
+  oneMonthAgo.setMonth(oneMonthAgo.getMonth() - 1);
+
   const recentEvents = allEvents
-    .filter(event => event.participantsCount > 0)
-    .sort((a, b) => a.parsedDate.getTime() - b.parsedDate.getTime())
+    .filter(event => event.participantsCount > 0 && event.parsedDate >= oneMonthAgo)
+    .sort((a, b) => b.parsedDate.getTime() - a.parsedDate.getTime())
     .map(event => {
       // "Cosmo Baseで宇宙知っトク#001(4/1)" のようなラジオボタン用テキストを生成
       return `${event.content}(${event.month}/${event.day})`;
