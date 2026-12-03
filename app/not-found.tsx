@@ -10,6 +10,14 @@ export default function NotFound() {
     const path = window.location.pathname;
     const search = window.location.search;
 
+    // パートナーページは partners.cosmobase.fsif.jp へ移転（/partner/join は残留）
+    const partnerMatch = path.match(/^\/partner(?:\/(update|library|event|survey|member|logos))?\/?$/)
+    if (partnerMatch) {
+      setIsRedirecting(true)
+      window.location.replace(`https://partners.cosmobase.fsif.jp/${partnerMatch[1] ? `${partnerMatch[1]}/` : ''}${search}`)
+      return
+    }
+
     // もしURLの中に "/CBED/" が含まれていたら、新サイトへ転送！
     if (path.includes('/CBED/')) {
       setIsRedirecting(true);
@@ -27,7 +35,7 @@ export default function NotFound() {
   if (isRedirecting) {
     return (
       <div style={{ padding: '50px', textAlign: 'center', fontFamily: 'sans-serif' }}>
-        <p>新しいイベントデータベースへ移動しています...</p>
+        <p>新しいページへ移動しています...</p>
       </div>
     )
   }
