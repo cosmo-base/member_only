@@ -6,10 +6,13 @@
         var path = window.location.pathname;
         var search = window.location.search;
         
-        // パートナーページは partners.cosmobase.fsif.jp へ移転（申請フォームは /partner_join/ に移動）
+        // パートナーページは partners.cosmobase.fsif.jp へ移転
         var partnerMatch = path.match(/^\/partner(?:\/(update|library|event|survey|member|logos))?\/?$/);
 
-        if (partnerMatch) {
+        // 申請フォームは /partner_join/ に移動。送付済みの旧リンク（/partner/join/）は転送する
+        if (/^\/partner\/join\/?$/.test(path)) {
+            window.location.replace('/partner_join/' + search);
+        } else if (partnerMatch) {
             window.location.replace('https://partners.cosmobase.fsif.jp/' + (partnerMatch[1] ? partnerMatch[1] + '/' : '') + search);
         // パスに CBED が含まれている場合のみ、新サイトへ転送
         } else if (path.indexOf('/CBED') !== -1) {
