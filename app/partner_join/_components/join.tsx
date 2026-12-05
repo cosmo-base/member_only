@@ -1,4 +1,4 @@
-// app/partner/join/page.tsx
+// app/partner_join/page.tsx
 "use client"
 
 import { useState } from "react"
