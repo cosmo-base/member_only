@@ -10,7 +10,7 @@ export default function NotFound() {
     const path = window.location.pathname;
     const search = window.location.search;
 
-    // パートナーページは partners.cosmobase.fsif.jp へ移転（/partner/join は残留）
+    // パートナーページは partners.cosmobase.fsif.jp へ移転（申請フォームは /partner_join/ に移動）
     const partnerMatch = path.match(/^\/partner(?:\/(update|library|event|survey|member|logos))?\/?$/)
     if (partnerMatch) {
       setIsRedirecting(true)
